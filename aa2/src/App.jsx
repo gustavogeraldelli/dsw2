@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header';
+import RequestStatus from './components/RequestStatus';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Details from './pages/Details';
@@ -15,7 +16,33 @@ export default function App() {
   const [favorites, setFavorites] = useState(getFavorites);
   const [coordinates, setCoordinates] = useState(getLocation);
   const [darkMode, setDarkMode] = useState(getDarkMode);
-  const { pathname, key } = useLocation();
+  const { pathname } = useLocation();
+  const [places, setPlaces] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    loadPlaces();
+  }, []);
+
+  async function loadPlaces() {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await fetch('/api/lugares');
+      if (!response.ok) {
+        throw new Error('Não foi possível buscar os lugares.');
+      }
+      const data = await response.json();
+      setPlaces(data);
+    }
+    catch {
+      setError('Não foi possível buscar os lugares. Tente novamente.');
+    }
+    finally {
+      setLoading(false);
+    }
+  }
 
   useEffect(() => {
     document.body.classList.toggle('dark-mode', darkMode);
@@ -34,26 +61,14 @@ export default function App() {
     }
   }, [pathname]);
 
-  useEffect(() => {
-    function updateSavedFavorites(event) {
-      if (event.key === FAVORITES_KEY || event.key === null) {
-        setFavorites(getFavorites());
-      }
-    }
-
-    window.addEventListener('storage', updateSavedFavorites);
-    return () => window.removeEventListener('storage', updateSavedFavorites);
-  }, []);
-
   function toggleFavorite(id) {
-    const saved = getFavorites();
     let next;
 
-    if (saved.includes(id)) {
-      next = saved.filter(favorite => favorite !== id);
+    if (favorites.includes(id)) {
+      next = favorites.filter(favorite => favorite !== id);
     }
     else {
-      next = [...saved, id];
+      next = [...favorites, id];
     }
 
     try {
@@ -62,12 +77,11 @@ export default function App() {
       return '';
     }
     catch {
-      setFavorites(saved);
       return 'Não foi possível salvar os favoritos neste navegador.';
     }
   }
 
-  const updateLocation = useCallback(position => {
+  function updateLocation(position) {
     const next = { latitude: position.coords.latitude, longitude: position.coords.longitude };
     setCoordinates(next);
 
@@ -77,7 +91,7 @@ export default function App() {
     catch {
       // a localização continua disponível na aplicação se o armazenamento estiver bloqueado
     }
-  }, []);
+  }
 
   function changeTheme(enabled) {
     setDarkMode(enabled);
@@ -92,18 +106,21 @@ export default function App() {
 
   return (
     <>
-      <Header key={key} />
+      <Header />
       <Routes>
         <Route
           path="/"
-          element={
+          element={loading || error ? (
+            <RequestStatus loading={loading} error={error} onRetry={loadPlaces} />
+          ) : (
             <Home
+              places={places}
               coordinates={coordinates}
               onLocation={updateLocation}
               favorites={favorites}
               onFavorite={toggleFavorite}
             />
-          }
+          )}
         />
         <Route
           path="/detalhes/:id"
@@ -117,17 +134,24 @@ export default function App() {
         />
         <Route
           path="/favoritos"
-          element={
+          element={loading || error ? (
+            <RequestStatus loading={loading} error={error} onRetry={loadPlaces} />
+          ) : (
             <Favorites
+              places={places}
               coordinates={coordinates}
               favorites={favorites}
               onFavorite={toggleFavorite}
             />
-          }
+          )}
         />
         <Route
           path="/mapa"
-          element={<Map coordinates={coordinates} onLocation={updateLocation} />}
+          element={loading || error ? (
+            <RequestStatus loading={loading} error={error} onRetry={loadPlaces} />
+          ) : (
+            <Map places={places} coordinates={coordinates} onLocation={updateLocation} />
+          )}
         />
         <Route
           path="/preferencias"

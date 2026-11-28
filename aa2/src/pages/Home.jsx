@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { places } from '../data/places';
-import { DEFAULT_LOCATION, distanceTo, locationWasRequested } from '../location';
+import { useEffect, useState } from 'react';
+import { distanceTo, locationWasRequested } from '../location';
 import { getPreferences } from '../storage';
 import PlaceCard from '../components/PlaceCard';
 
-export default function Home({ coordinates, onLocation, favorites, onFavorite }) {
+export default function Home({ places, coordinates, onLocation, favorites, onFavorite }) {
   const [preferences] = useState(getPreferences);
   const [filters, setFilters] = useState(() => {
     let category = 'all';
@@ -24,9 +23,8 @@ export default function Home({ coordinates, onLocation, favorites, onFavorite })
   });
   const [status, setStatus] = useState('');
   const [locating, setLocating] = useState(false);
-  const automaticRequest = useRef(false);
 
-  const requestLocation = useCallback(() => {
+  function requestLocation() {
     if (!navigator.geolocation) {
       setStatus('Este navegador não oferece geolocalização.');
       return;
@@ -51,15 +49,13 @@ export default function Home({ coordinates, onLocation, favorites, onFavorite })
         ? 'Para usar sua localização, permita o acesso nas configurações do navegador.'
         : 'Não foi possível obter sua localização. Mostrando sugestões em São Carlos.');
     }, { timeout: 10000 });
-  }, [onLocation]);
+  }
 
   useEffect(() => {
-    if (coordinates === DEFAULT_LOCATION && !automaticRequest.current &&
-        !locationWasRequested() && navigator.geolocation) {
-      automaticRequest.current = true;
+    if (!coordinates && !locationWasRequested() && navigator.geolocation) {
       requestLocation();
     }
-  }, [coordinates, requestLocation]);
+  }, []);
 
   const visiblePlaces = places
     .filter(place => {
@@ -110,9 +106,9 @@ export default function Home({ coordinates, onLocation, favorites, onFavorite })
       <section className="bg-orange-50 py-10">
         <div className="mx-auto max-w-6xl px-4">
           <h2 id="distance-reference" className="text-2xl font-bold">
-            {coordinates === DEFAULT_LOCATION ? 'Sugestões em São Carlos' : 'Perto de você'}
+            {coordinates ? 'Perto de você' : 'Sugestões em São Carlos'}
           </h2>
-          {coordinates === DEFAULT_LOCATION && (
+          {!coordinates && (
             <button id="use-location" type="button" onClick={requestLocation} disabled={locating} className="mt-3 rounded-lg bg-bora px-4 py-2 font-bold text-white">
               Usar minha localização
             </button>

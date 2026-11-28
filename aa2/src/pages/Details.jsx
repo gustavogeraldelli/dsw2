@@ -1,17 +1,52 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { places } from '../data/places';
 import { distanceTo, formatDistance } from '../location';
 import Rating, { stars } from '../components/Rating';
 import FavoriteButton from '../components/FavoriteButton';
+import RequestStatus from '../components/RequestStatus';
 
 export default function Details({ coordinates, favorites, onFavorite }) {
   const { id } = useParams();
-  const place = places.find(place => place.id === id);
+  const [place, setPlace] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    document.title = place ? `${place.name} - Bora` : 'Lugar não encontrado - Bora';
-  }, [place]);
+    loadPlace();
+  }, [id]);
+
+  async function loadPlace() {
+    setLoading(true);
+    setError('');
+    try {
+      const response = await fetch(`/api/lugares/${encodeURIComponent(id)}`);
+      if (response.status === 404) {
+        setPlace(null);
+        return;
+      }
+      if (!response.ok) {
+        throw new Error('Não foi possível buscar esse lugar.');
+      }
+      const data = await response.json();
+      setPlace(data);
+    }
+    catch {
+      setError('Não foi possível buscar esse lugar. Tente novamente.');
+    }
+    finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!loading && !error) {
+      document.title = place ? `${place.name} - Bora` : 'Lugar não encontrado - Bora';
+    }
+  }, [place, loading, error]);
+
+  if (loading || error) {
+    return <RequestStatus loading={loading} error={error} onRetry={loadPlace} />;
+  }
 
   return (
     <main id="place-detail" className="mx-auto w-full max-w-6xl flex-1 p-4">

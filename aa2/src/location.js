@@ -2,17 +2,11 @@ export const DEFAULT_LOCATION = { latitude: -22.015, longitude: -47.89 };
 
 export function getLocation() {
   try {
-    const saved = JSON.parse(sessionStorage.getItem('bora-localizacao'));
-    if (saved && Number.isFinite(saved.latitude) && Number.isFinite(saved.longitude) &&
-        Math.abs(saved.latitude) <= 90 && Math.abs(saved.longitude) <= 180) {
-      return saved;
-    }
+    return JSON.parse(sessionStorage.getItem('bora-localizacao'));
   }
   catch {
-    return DEFAULT_LOCATION;
+    return null;
   }
-
-  return DEFAULT_LOCATION;
 }
 
 export function locationWasRequested() {
@@ -25,13 +19,14 @@ export function locationWasRequested() {
 }
 
 export function distanceTo(place, coordinates) {
+  const origin = coordinates || DEFAULT_LOCATION;
   const radians = Math.PI / 180;
-  const latitudeDifference = (place.latitude - coordinates.latitude) * radians;
-  const longitudeDifference = (place.longitude - coordinates.longitude) * radians;
+  const latitudeDifference = (place.latitude - origin.latitude) * radians;
+  const longitudeDifference = (place.longitude - origin.longitude) * radians;
 
   // fórmula de haversine para distância em linha reta, em quilômetros
   const a = Math.sin(latitudeDifference / 2) ** 2 +
-    Math.cos(coordinates.latitude * radians) * Math.cos(place.latitude * radians) *
+    Math.cos(origin.latitude * radians) * Math.cos(place.latitude * radians) *
     Math.sin(longitudeDifference / 2) ** 2;
 
   return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, Math.max(0, a))));

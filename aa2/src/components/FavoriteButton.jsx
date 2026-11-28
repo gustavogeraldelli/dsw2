@@ -4,7 +4,8 @@ export default function FavoriteButton({ place, saved, onFavorite }) {
   const [status, setStatus] = useState('');
 
   function toggleFavorite() {
-    setStatus(onFavorite(place.id));
+    const message = onFavorite(place.id);
+    setStatus(message);
   }
 
   return (

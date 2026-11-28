@@ -94,10 +94,6 @@ select:disabled {
   border-color: #326080;
 }
 
-.hover-bora:hover {
-  background: #25485f;
-}
-
 body.dark-mode {
   color-scheme: dark;
   background: #111827;

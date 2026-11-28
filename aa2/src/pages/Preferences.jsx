@@ -31,6 +31,11 @@ export default function Preferences({ darkMode, onTheme }) {
     }
   }
 
+  function changeTheme(event) {
+    const message = onTheme(event.target.checked);
+    setThemeStatus(message);
+  }
+
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 p-4">
       <section className="my-6 rounded-lg bg-bora-light p-4 sm:p-6">
@@ -62,7 +67,7 @@ export default function Preferences({ darkMode, onTheme }) {
       <section className="mt-4 rounded-lg border border-gray-200 bg-white p-4">
         <h2 className="mb-3 text-lg font-bold">Aparência</h2>
         <label htmlFor="dark-mode">
-          <input type="checkbox" id="dark-mode" checked={darkMode} onChange={event => setThemeStatus(onTheme(event.target.checked))} /> Modo escuro
+          <input type="checkbox" id="dark-mode" checked={darkMode} onChange={changeTheme} /> Modo escuro
         </label>
         <p className="mt-2 text-sm">A escolha é salva automaticamente.</p>
         <p id="theme-status" className="mt-3 text-sm">{themeStatus}</p>
