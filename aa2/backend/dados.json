@@ -20,17 +20,20 @@
         "rating": 5,
         "comment": "Gostei do espaço para caminhar. Fui no fim da tarde e havia bastante sombra.",
         "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Image_of_a_Park_with_Benches_and_Flowering_Trees.jpg?width=330",
-        "photoAlt": "Parque com bancos e árvores"
+        "photoAlt": "Parque com bancos e árvores",
+        "id": "1"
       },
       {
         "author": "Rafael M.",
         "rating": 4,
-        "comment": "Boa opção para uma pausa ao ar livre. Algumas áreas poderiam ter mais bancos."
+        "comment": "Boa opção para uma pausa ao ar livre. Algumas áreas poderiam ter mais bancos.",
+        "id": "2"
       },
       {
         "author": "Lia P.",
         "rating": 4,
-        "comment": "Passeio simples e agradável para fazer sem gastar."
+        "comment": "Passeio simples e agradável para fazer sem gastar.",
+        "id": "3"
       }
     ]
   },
@@ -53,12 +56,14 @@
       {
         "author": "Joana R.",
         "rating": 5,
-        "comment": "Ambiente tranquilo para conversar e tomar um café."
+        "comment": "Ambiente tranquilo para conversar e tomar um café.",
+        "id": "1"
       },
       {
         "author": "Pedro A.",
         "rating": 4,
-        "comment": "Gostei dos lanches. O espaço é pequeno nos horários mais cheios."
+        "comment": "Gostei dos lanches. O espaço é pequeno nos horários mais cheios.",
+        "id": "2"
       }
     ]
   },
@@ -81,17 +86,20 @@
       {
         "author": "Camila T.",
         "rating": 5,
-        "comment": "As exposições renderam uma visita interessante e várias conversas depois."
+        "comment": "As exposições renderam uma visita interessante e várias conversas depois.",
+        "id": "1"
       },
       {
         "author": "Bruno C.",
         "rating": 4,
-        "comment": "Vale reservar tempo para ver tudo com calma."
+        "comment": "Vale reservar tempo para ver tudo com calma.",
+        "id": "2"
       },
       {
         "author": "Nina L.",
         "rating": 5,
-        "comment": "Gostei da variedade de assuntos apresentados."
+        "comment": "Gostei da variedade de assuntos apresentados.",
+        "id": "3"
       }
     ]
   },
@@ -114,12 +122,14 @@
       {
         "author": "Ana B.",
         "rating": 5,
-        "comment": "Gostei dos pães e do café. Uma boa parada para começar o dia."
+        "comment": "Gostei dos pães e do café. Uma boa parada para começar o dia.",
+        "id": "1"
       },
       {
         "author": "Lucas F.",
         "rating": 4,
-        "comment": "Atendimento tranquilo e lanches variados. Estava cheia pela manhã."
+        "comment": "Atendimento tranquilo e lanches variados. Estava cheia pela manhã.",
+        "id": "2"
       }
     ]
   },
@@ -142,12 +152,14 @@
       {
         "author": "Beatriz C.",
         "rating": 4,
-        "comment": "Gostei das fotografias e da organização das salas."
+        "comment": "Gostei das fotografias e da organização das salas.",
+        "id": "1"
       },
       {
         "author": "Diego R.",
         "rating": 4,
-        "comment": "É um espaço pequeno, mas dá para apreciar os trabalhos com calma."
+        "comment": "É um espaço pequeno, mas dá para apreciar os trabalhos com calma.",
+        "id": "2"
       }
     ]
   },
@@ -170,12 +182,14 @@
       {
         "author": "Clara M.",
         "rating": 5,
-        "comment": "As trilhas são agradáveis e encontramos um bom espaço para o piquenique."
+        "comment": "As trilhas são agradáveis e encontramos um bom espaço para o piquenique.",
+        "id": "1"
       },
       {
         "author": "André V.",
         "rating": 4,
-        "comment": "Vale reservar a manhã para caminhar. Levei água e um lanche."
+        "comment": "Vale reservar a manhã para caminhar. Levei água e um lanche.",
+        "id": "2"
       }
     ]
   }

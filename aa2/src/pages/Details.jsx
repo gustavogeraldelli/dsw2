@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { distanceTo, formatDistance } from '../location';
-import Rating, { stars } from '../components/Rating';
+import Rating from '../components/Rating';
 import FavoriteButton from '../components/FavoriteButton';
+import Review from '../components/Review';
+import ReviewForm from '../components/ReviewForm';
 import RequestStatus from '../components/RequestStatus';
 
-export default function Details({ coordinates, favorites, onFavorite }) {
+export default function Details({ coordinates, favorites, onFavorite, onReviewSaved }) {
   const { id } = useParams();
   const [place, setPlace] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -43,6 +45,11 @@ export default function Details({ coordinates, favorites, onFavorite }) {
       document.title = place ? `${place.name} - Bora` : 'Lugar não encontrado - Bora';
     }
   }, [place, loading, error]);
+
+  function updateReview(updatedPlace) {
+    setPlace(updatedPlace);
+    onReviewSaved();
+  }
 
   if (loading || error) {
     return <RequestStatus loading={loading} error={error} onRetry={loadPlace} />;
@@ -82,18 +89,10 @@ export default function Details({ coordinates, favorites, onFavorite }) {
             <h2 className="text-2xl font-bold">Avaliações</h2>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {place.reviews.map(review => (
-                <article key={review.author} className="rounded-lg border border-gray-200 bg-white p-5">
-                  <h3 className="font-bold">{review.author}</h3>
-                  <p className="my-2"><span className="text-orange-700">{stars(review.rating)}</span> {review.rating}/5</p>
-                  <p>{review.comment}</p>
-                  {review.photo && (
-                    <figure className="mt-4">
-                      <img src={review.photo} alt={review.photoAlt} className="h-24 w-40 rounded object-cover" />
-                    </figure>
-                  )}
-                </article>
+                <Review key={review.id} review={review} />
               ))}
             </div>
+            <ReviewForm placeId={place.id} onSaved={updateReview} />
           </section>
         </article>
       ) : (

@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { PlacesContext } from '../PlacesContext';
 import { distanceTo, locationWasRequested } from '../location';
 import { getPreferences } from '../storage';
 import PlaceCard from '../components/PlaceCard';
 
-export default function Home({ places, coordinates, onLocation, favorites, onFavorite }) {
+export default function Home({ coordinates, onLocation, favorites, onFavorite }) {
+  const places = useContext(PlacesContext);
   const [preferences] = useState(getPreferences);
   const [filters, setFilters] = useState(() => {
     let category = 'all';

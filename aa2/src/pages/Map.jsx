@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
+import { PlacesContext } from '../PlacesContext';
 import { createPortal } from 'react-dom';
 import L from 'leaflet';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
@@ -16,7 +17,8 @@ const placeIcon = L.icon({
   shadowSize: [41, 41]
 });
 
-export default function Map({ places, coordinates, onLocation }) {
+export default function Map({ coordinates, onLocation }) {
+  const places = useContext(PlacesContext);
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const [popups, setPopups] = useState([]);

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { PlacesContext } from './PlacesContext';
 import Header from './components/Header';
 import RequestStatus from './components/RequestStatus';
 import Footer from './components/Footer';
@@ -105,7 +106,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <PlacesContext.Provider value={places}>
       <Header />
       <Routes>
         <Route
@@ -114,7 +115,6 @@ export default function App() {
             <RequestStatus loading={loading} error={error} onRetry={loadPlaces} />
           ) : (
             <Home
-              places={places}
               coordinates={coordinates}
               onLocation={updateLocation}
               favorites={favorites}
@@ -129,6 +129,7 @@ export default function App() {
               coordinates={coordinates}
               favorites={favorites}
               onFavorite={toggleFavorite}
+              onReviewSaved={loadPlaces}
             />
           }
         />
@@ -138,7 +139,6 @@ export default function App() {
             <RequestStatus loading={loading} error={error} onRetry={loadPlaces} />
           ) : (
             <Favorites
-              places={places}
               coordinates={coordinates}
               favorites={favorites}
               onFavorite={toggleFavorite}
@@ -150,7 +150,7 @@ export default function App() {
           element={loading || error ? (
             <RequestStatus loading={loading} error={error} onRetry={loadPlaces} />
           ) : (
-            <Map places={places} coordinates={coordinates} onLocation={updateLocation} />
+            <Map coordinates={coordinates} onLocation={updateLocation} />
           )}
         />
         <Route
@@ -160,6 +160,6 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
-    </>
+    </PlacesContext.Provider>
   );
 }

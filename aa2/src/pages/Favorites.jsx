@@ -1,7 +1,10 @@
+import { useContext } from 'react';
+import { PlacesContext } from '../PlacesContext';
 import { Link } from 'react-router-dom';
 import PlaceCard from '../components/PlaceCard';
 
-export default function Favorites({ places, coordinates, favorites, onFavorite }) {
+export default function Favorites({ coordinates, favorites, onFavorite }) {
+  const places = useContext(PlacesContext);
   const selected = places.filter(place => favorites.includes(place.id));
 
   return (

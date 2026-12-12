@@ -9,14 +9,14 @@ O Bora é uma aplicação para ajudar a encontrar lugares e atividades de acordo
 ## Páginas
 
 - `/` - sugestões de lugares, filtros de categoria, distância e preço e opção de favoritar.
-- `/detalhes/:id` - informações, notas e comentários do lugar selecionado.
+- `/detalhes/:id` - informações, avaliações e formulário para avaliar o lugar com foto opcional.
 - `/favoritos` - lugares salvos no `localStorage`, com opção de remover favoritos.
 - `/mapa` - mapa com marcadores dos lugares, links para detalhes e localização do usuário mediante permissão.
 - `/preferencias` - categorias favoritas, distância máxima e modo escuro.
 
-O frontend utiliza React, Vite, React Router, Tailwind CSS compilado localmente e Leaflet com OpenStreetMap. O backend utiliza Node.js e Express para ler `backend/dados.json` e responder a `GET /api/lugares` e `GET /api/lugares/:id`. A média e a quantidade de avaliações são calculadas pelo servidor. As consultas mostram carregamento, erro com opção de tentar novamente e ausência de resultados.
+O frontend usa React, Vite, React Router, Tailwind CSS compilado localmente e Leaflet com OpenStreetMap. O catálogo é compartilhado entre as páginas pelo Context do React. Favoritos, preferências e tema ficam no `localStorage`, e a localização autorizada fica na sessão do navegador.
 
-As páginas possuem layout responsivo. Favoritos, preferências e tema ficam no `localStorage`; a localização autorizada fica na sessão do navegador. Sem localização, São Carlos é o ponto de referência para as distâncias em linha reta. O Vite encaminha os pedidos iniciados por `/api` ao backend local.
+O backend usa Node.js e Express. As rotas `GET /api/lugares` e `GET /api/lugares/:id` consultam o catálogo. A rota `POST /api/lugares/:id/avaliacoes` recebe avaliações e fotos por formulário. As avaliações ficam em `backend/dados.json` e as fotos enviadas ficam em `backend/fotos/`.
 
 ## Como executar
 
